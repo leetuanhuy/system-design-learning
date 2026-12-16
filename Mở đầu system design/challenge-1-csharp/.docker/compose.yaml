@@ -1,0 +1,26 @@
+name: challenge-1-csharp
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: challenge-1-csharp-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    networks:
+      - challenge-1-net
+
+  status-service:
+    build:
+      context: ../status-service
+    expose:
+      - "3000"
+    restart: unless-stopped
+    networks:
+      - challenge-1-net
+
+networks:
+  challenge-1-net:
+    name: challenge-1-net
